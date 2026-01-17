@@ -29,3 +29,73 @@ User authentication was already implemented in the codebase with:
 - __tests__/lib/auth-context.test.tsx (new)
 - __tests__/components/login-modal.test.tsx (new)
 - PRD.md (marked task as complete)
+
+---
+
+## Task: Add dashboard page for users and teacher, mobile friendly
+
+### Status: COMPLETED
+
+### Summary:
+Implemented a role-based dashboard system that provides different views for teachers/admins and regular users (students). The dashboard is fully mobile-friendly with responsive design.
+
+### What was done:
+1. Extended authentication system:
+   - Added "teacher" role to UserRole type
+   - Added isTeacher property to auth context (true for admin or teacher roles)
+   - Added teacher login credentials (teacher/teacher)
+
+2. Updated dashboard layout:
+   - Modified layout to allow both users and teachers
+   - Shows different sidebars based on role (AppSidebar for teachers, UserSidebar for students)
+   - Made header responsive with smaller height on mobile
+
+3. Created teacher dashboard components:
+   - TeacherDashboard component with teacher-specific stats (revenue, students, bookings)
+   - Upcoming bookings and recent students sections
+   - Quick actions for setting availability, contacting students, managing bookings
+
+4. Created user (student) dashboard components:
+   - UserDashboard component with student-specific features
+   - Learning progress bar with program tracking
+   - User stats (completed sessions, hours practiced, streak, resources)
+   - Upcoming sessions and learning resources sections
+   - Quick actions for booking sessions, viewing progress, browsing resources
+
+5. Created user-specific pages:
+   - /dashboard/sessions - View upcoming and past learning sessions
+   - /dashboard/progress - Track skill progress, weekly goals, achievements
+   - /dashboard/resources - Browse and search learning materials
+   - /dashboard/settings - Manage profile, notifications, and security
+
+6. Created UserSidebar component:
+   - Navigation for students: Overview, My Sessions, My Progress, Resources, Settings
+   - User dropdown with logout functionality
+
+7. Made everything mobile-friendly:
+   - Responsive grid layouts (1-2-4 columns)
+   - Smaller text and padding on mobile
+   - View all buttons shown at bottom on mobile, inline on desktop
+   - Cards with proper spacing and truncation
+
+8. Wrote comprehensive tests:
+   - Updated auth-context tests for teacher role (12 tests)
+   - Created dashboard component tests (12 tests for TeacherDashboard and UserDashboard)
+   - All 33 tests pass
+
+9. Linting passes with only pre-existing warnings (no errors)
+
+### Files added/modified:
+- lib/auth-context.tsx (added teacher role and isTeacher property)
+- app/dashboard/layout.tsx (role-based sidebar selection, mobile improvements)
+- app/dashboard/page.tsx (route to TeacherDashboard or UserDashboard based on role)
+- components/dashboard/teacher-dashboard.tsx (new)
+- components/dashboard/user-dashboard.tsx (new)
+- components/dashboard/user-sidebar.tsx (new)
+- app/dashboard/sessions/page.tsx (new)
+- app/dashboard/progress/page.tsx (new)
+- app/dashboard/resources/page.tsx (new)
+- app/dashboard/settings/page.tsx (new)
+- __tests__/lib/auth-context.test.tsx (updated for teacher role)
+- __tests__/components/dashboard.test.tsx (new)
+- ralphy/PRD.md (marked task as complete)
