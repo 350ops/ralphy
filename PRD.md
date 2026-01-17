@@ -1,4 +1,5 @@
+# My Project
+
 ## Tasks
-- [x] Create user authentication
-- [x] Add dashboard page for users and teacher, mobile friendly
-- [x] Build API endpoints
+- [x] ensure all pages are accessible, login, account, dashboard etc...
+- [ ] refine  dashboard pages

@@ -160,3 +160,87 @@ Implemented comprehensive API endpoints for user sessions, progress tracking, le
 - jest.setup.api.js (new, minimal setup for node environment)
 - package.json (added undici dev dependency)
 - ralphy/PRD.md (marked task as complete)
+
+---
+
+## Task: Ensure all pages are accessible (login, account, dashboard, etc.)
+
+### Status: COMPLETED
+
+### Summary:
+Implemented comprehensive accessibility improvements across all pages of the application, including skip-to-main-content links, ARIA attributes for screen readers, proper semantic HTML, and accessible form controls.
+
+### What was done:
+1. Added skip-to-main-content link:
+   - Added to root layout (app/layout.tsx) for all pages
+   - Styled to be visible only on keyboard focus
+   - Added id="main-content" to all page main elements
+
+2. Fixed Header mobile navigation accessibility:
+   - Added aria-expanded attribute to mobile menu toggle button
+   - Added aria-controls pointing to mobile navigation
+   - Dynamic aria-label ("Open menu"/"Close menu") based on state
+   - Added aria-hidden to decorative icons
+   - Changed mobile nav container to <nav> element with aria-label="Mobile navigation"
+
+3. Fixed LoginModal accessibility:
+   - Added aria-hidden="true" to decorative Google SVG icons in tabs
+   - Added role="alert" and aria-live="polite" to error messages for screen reader announcements
+
+4. Fixed Dashboard loading state accessibility:
+   - Added role="status" and aria-live="polite" to loading container
+   - Added aria-hidden="true" to spinner icon
+   - Added visually hidden "Loading dashboard..." text for screen readers
+
+5. Fixed Settings page switch controls:
+   - Added id attributes to all Switch components
+   - Added Label elements with htmlFor pointing to switches
+   - Added aria-describedby linking switches to their description text
+   - Created description element IDs (e.g., session-reminders-desc)
+
+6. Added aria-label to Progress bars:
+   - User dashboard progress bar: "Overall progress: 60%"
+   - Progress page: Dynamic labels for skill progress and weekly goals
+   - Program completion progress bar
+
+7. Added main-content IDs to all pages:
+   - Homepage (app/page.tsx)
+   - About page (app/about/page.tsx)
+   - Booking page (app/booking/page.tsx)
+   - Booking success/cancel pages
+   - Contact page (app/contact/page.tsx)
+   - FAQ page (app/faq/page.tsx)
+   - Privacy page (app/privacy/page.tsx)
+   - Programs page (app/programs/page.tsx)
+   - Terms page (app/terms/page.tsx)
+   - Dashboard layout (app/dashboard/layout.tsx)
+
+8. Wrote comprehensive accessibility tests:
+   - Header accessibility tests (3 tests): aria-expanded, aria-controls, mobile nav label
+   - LoginModal accessibility tests (4 tests): dialog role, error aria-live, SVG aria-hidden, form labels
+   - Settings page accessibility tests (6 tests): switch IDs, aria-describedby, form labels, heading hierarchy
+
+9. All 87 tests pass (74 existing + 13 new accessibility tests)
+10. Linting passes with only pre-existing warnings (no errors)
+
+### Files added/modified:
+- app/layout.tsx (added skip-to-main-content link)
+- app/page.tsx (added id="main-content")
+- app/about/page.tsx (added id="main-content")
+- app/booking/page.tsx (added id="main-content")
+- app/booking/success/page.tsx (changed to <main>, added id="main-content")
+- app/booking/cancel/page.tsx (changed to <main>, added id="main-content")
+- app/contact/page.tsx (added id="main-content")
+- app/faq/page.tsx (added id="main-content")
+- app/privacy/page.tsx (added id="main-content")
+- app/programs/page.tsx (added id="main-content")
+- app/terms/page.tsx (added id="main-content")
+- app/dashboard/layout.tsx (added id="main-content", improved loading state)
+- app/dashboard/settings/page.tsx (added accessible switch labels and descriptions)
+- app/dashboard/progress/page.tsx (added aria-labels to progress bars)
+- components/header.tsx (improved mobile menu accessibility)
+- components/login-modal.tsx (added ARIA attributes for accessibility)
+- components/dashboard/user-dashboard.tsx (added aria-label to progress bar)
+- __tests__/components/accessibility.test.tsx (new)
+- __tests__/components/settings-accessibility.test.tsx (new)
+- ralphy/PRD.md (marked task as complete)
