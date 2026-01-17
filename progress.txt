@@ -99,3 +99,64 @@ Implemented a role-based dashboard system that provides different views for teac
 - __tests__/lib/auth-context.test.tsx (updated for teacher role)
 - __tests__/components/dashboard.test.tsx (new)
 - ralphy/PRD.md (marked task as complete)
+
+---
+
+## Task: Build API endpoints
+
+### Status: COMPLETED
+
+### Summary:
+Implemented comprehensive API endpoints for user sessions, progress tracking, learning resources, and teacher-specific features (stats, students, bookings). All endpoints follow RESTful patterns with proper authentication, authorization, and error handling.
+
+### What was done:
+1. Created user-facing API endpoints:
+   - GET /api/sessions - Fetch user sessions with optional status filtering (upcoming/completed)
+   - GET /api/progress - Fetch user learning progress (program, skills, achievements, weekly goals)
+   - GET /api/resources - Fetch learning resources with category and search filtering
+
+2. Created teacher-facing API endpoints (protected with role verification):
+   - GET /api/teacher/stats - Fetch teacher dashboard statistics (revenue, students, bookings, completion rate)
+   - GET /api/teacher/students - Fetch student list with status and search filtering
+   - GET /api/teacher/bookings - Fetch bookings with status and search filtering
+   - PATCH /api/teacher/bookings - Update booking status (completed, cancelled, etc.)
+
+3. All endpoints implement:
+   - Authentication via Bearer token in Authorization header
+   - Role-based access control (teacher endpoints require admin/teacher role)
+   - Consistent ApiResponse<T> format with success/error handling
+   - Query parameter filtering where applicable
+   - Proper HTTP status codes (200, 400, 401, 403, 404)
+
+4. Updated jest configuration:
+   - Added @jest-environment node docblock for API tests
+   - Made jest.setup.js conditional for window object (supports both jsdom and node environments)
+
+5. Wrote comprehensive tests (41 new tests):
+   - /api/sessions (5 tests): auth, filtering by status
+   - /api/progress (5 tests): auth, data structure validation
+   - /api/resources (7 tests): auth, filtering by category and search
+   - /api/teacher/stats (5 tests): auth, role verification, data structure
+   - /api/teacher/students (7 tests): auth, role verification, filtering
+   - /api/teacher/bookings (12 tests): GET/PATCH methods, auth, role verification, validation
+
+6. All 74 tests pass (33 existing + 41 new)
+7. Linting passes with only pre-existing warnings (no errors)
+
+### Files added/modified:
+- app/api/sessions/route.ts (new)
+- app/api/progress/route.ts (new)
+- app/api/resources/route.ts (new)
+- app/api/teacher/stats/route.ts (new)
+- app/api/teacher/students/route.ts (new)
+- app/api/teacher/bookings/route.ts (new)
+- __tests__/api/sessions.test.ts (new)
+- __tests__/api/progress.test.ts (new)
+- __tests__/api/resources.test.ts (new)
+- __tests__/api/teacher/stats.test.ts (new)
+- __tests__/api/teacher/students.test.ts (new)
+- __tests__/api/teacher/bookings.test.ts (new)
+- jest.setup.js (updated for conditional window mocking)
+- jest.setup.api.js (new, minimal setup for node environment)
+- package.json (added undici dev dependency)
+- ralphy/PRD.md (marked task as complete)
